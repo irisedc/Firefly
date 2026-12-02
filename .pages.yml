@@ -1,0 +1,138 @@
+media:
+  - name: post-media
+    label: Post media
+    input: src/content/posts
+    output: /src/content/posts
+    categories: [image, video, audio, document]
+  - name: public-media
+    label: Public media
+    input: public
+    output: /
+    categories: [image, video, audio, document]
+
+content:
+  - name: posts
+    label: Posts
+    type: collection
+    path: src/content/posts
+    subfolders: true
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        type: string
+      - name: published
+        type: date
+      - name: updated
+        type: date
+      - name: draft
+        type: boolean
+      - name: description
+        type: text
+      - name: image
+        type: image
+        options:
+          media: post-media
+      - name: tags
+        type: string
+        list: true
+      - name: category
+        type: string
+      - name: lang
+        type: string
+      - name: pinned
+        type: boolean
+      - name: author
+        type: string
+      - name: sourceLink
+        type: string
+      - name: licenseName
+        type: string
+      - name: licenseUrl
+        type: string
+      - name: comment
+        type: boolean
+      - name: password
+        type: string
+      - name: passwordHint
+        type: string
+      - name: series
+        type: string
+      - name: seriesOrder
+        type: number
+      - name: body
+        type: rich-text
+        options:
+          media: post-media
+
+  - name: dynamic
+    label: Dynamic
+    type: collection
+    path: src/content/dynamic
+    subfolders: true
+    format: yaml-frontmatter
+    fields:
+      - name: published
+        type: date
+      - name: pinned
+        type: boolean
+      - name: location
+        type: string
+      - name: body
+        type: rich-text
+        options:
+          media: public-media
+
+  - name: projects
+    label: Projects
+    type: collection
+    path: src/content/projects
+    subfolders: true
+    format: yaml-frontmatter
+    fields:
+      - name: title
+        type: string
+      - name: published
+        type: date
+      - name: draft
+        type: boolean
+      - name: order
+        type: number
+      - name: description
+        type: text
+      - name: image
+        type: image
+        options:
+          media: public-media
+      - name: tags
+        type: string
+        list: true
+      - name: link
+        type: object
+        list: true
+        fields:
+          - name: label
+            type: string
+          - name: icon
+            type: string
+          - name: value
+            type: string
+      - name: status
+        type: string
+      - name: lang
+        type: string
+      - name: body
+        type: rich-text
+        options:
+          media: public-media
+
+  - name: spec
+    label: Special pages
+    type: collection
+    path: src/content/spec
+    subfolders: true
+    format: yaml-frontmatter
+    fields:
+      - name: body
+        type: rich-text
+        options:
+          media: public-media

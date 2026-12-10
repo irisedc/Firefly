@@ -98,20 +98,20 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 
 	// 自定义导航栏链接
 	links.push({
-		name: "链接",
+		name: "前往",
 		url: "#",
 		icon: "material-symbols:link",
 		// 子菜单
 		children: [
 			{
 				name: "GitHub",
-				url: "https://github.com/CuteLeaf/Firefly",
+				url: "https://github.com/irisedc",
 				external: true,
 				icon: "fa7-brands:github",
 			},
 			{
 				name: "Gitee",
-				url: "https://gitee.com/CuteLeaf/Firefly",
+				url: "https://gitee.com/irised",
 				external: true,
 				icon: "fa7-brands:gitee",
 			},
@@ -124,7 +124,7 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
-	// 文档链接
+	//文档链接
 	// links.push({
 	// 	name: "文档",
 	// 	url: "https://docs-firefly.cuteleaf.cn",

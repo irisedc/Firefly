@@ -1,10 +1,31 @@
 import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
 
+const collectWallpapers = (files: Record<string, unknown>) =>
+	Object.keys(files)
+		.map((file) => file.replace(/^\.\.\//, ""))
+		.sort();
+
+const desktopWallpapers = collectWallpapers(
+	import.meta.glob("../assets/images/DesktopWallpaper/*.{avif,png,jpg,jpeg,webp}"),
+);
+const mobileWallpapers = collectWallpapers(
+	import.meta.glob("../assets/images/MobileWallpaper/*.{avif,png,jpg,jpeg,webp}"),
+);
+
+// 远程壁纸 URL：添加完整的 https:// 图片地址；留空则只使用本地目录图片。
+// 例如：
+//	const desktopRemoteWallpapers: string[] = [
+//		"https://example.com/banner.jpg",
+//	];
+
+const desktopRemoteWallpapers: string[] = [];
+const mobileRemoteWallpapers: string[] = [];
+
 export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 壁纸模式："banner" 横幅壁纸，"fullscreen" 全屏壁纸，"overlay" 覆盖透明，"none" 纯色背景无壁纸
 	mode: "fullscreen",
 	// 是否启用背景视频播放，配置后将在导航栏显示视频播放按钮
-	playerEnable: true,
+	playerEnable: false,
 	/**
 	 * 背景图片配置
 	 * 图片路径支持三种格式：
@@ -36,30 +57,15 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	 * ],
 	 */
 	src: {
+		//已改为自动扫描 src/assets/images/DesktopWallpaper 和 src/assets/images/MobileWallpaper 中的 .avif、.png、.jpg、.jpeg、.webp 图片。
+		//现在把壁纸放入对应目录即可，无需再在配置里逐张列出；扫描出的列表仍是原来的字符串路径，现有渲染、轮播和 LQIP 查询逻辑无需调整。
+		
 		// 桌面背景图片（支持单张或多张随机）
 		// desktop: "assets/images/DesktopWallpaper/d1.avif",
-		desktop: [
-			"assets/images/DesktopWallpaper/dw1.jpg",
-			"assets/images/DesktopWallpaper/dw2.png",
-			"assets/images/DesktopWallpaper/dw3.jpg",
-			"assets/images/DesktopWallpaper/dw4.png",
-			"assets/images/DesktopWallpaper/dw5.png",
-			"assets/images/DesktopWallpaper/dw6.jpg",
-			"assets/images/DesktopWallpaper/dw7.jpg",
-			"assets/images/DesktopWallpaper/dw8.jpg",
-			"assets/images/DesktopWallpaper/dw9.jpg",
-		],
+		desktop: [...desktopWallpapers, ...desktopRemoteWallpapers],
 		// 移动背景图片（支持单张或多张随机）
 		// mobile: "assets/images/MobileWallpaper/m1.avif",
-		mobile: [
-			"assets/images/MobileWallpaper/mw1.png",
-			"assets/images/MobileWallpaper/mw2.jpg",
-			"assets/images/MobileWallpaper/mw3.png",
-			"assets/images/MobileWallpaper/mw4.png",
-			"assets/images/MobileWallpaper/mw5.jpg",
-			"assets/images/MobileWallpaper/mw6.png",
-			"assets/images/MobileWallpaper/mw6.png",
-		],
+		mobile: [...mobileWallpapers, ...mobileRemoteWallpapers],
 		// 背景视频播放地址
 		// 支持单个视频路径（字符串）或多个视频循环（数组，参考上面壁纸配置）
 		// 支持远程视频URL，本地视频请放在 public/assets/videos/ 目录下
@@ -77,7 +83,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 是否启用主页横幅文字
 			enable: true,
 			// 主页横幅主标题
-			title: "Lovely",
+			title: "Irisesの博客",
 			// 主页横幅主标题字体大小
 			titleSize: "4.5rem",
 			// 主页横幅副标题
@@ -122,7 +128,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 				{
 					name: "Sponsor",
 					icon: "material-symbols:favorite",
-					url: "https://blog.cuteleaf.cn/sponsor/",
+					url: "http://blog.irises249.com/sponsor/",
 				},
 				{
 					name: "RSS",
@@ -134,7 +140,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		// 壁纸轮播配置，横幅壁纸和全屏壁纸共享，仅在配置多张图片时生效
 		carousel: {
 			// 是否启用壁纸轮播；关闭时保持每次刷新随机显示一张
-			enable: false,
+			enable: true,
 			// 轮播切换间隔（毫秒）
 			interval: 5000,
 			// 过渡效果: 'fade' 渐变 | 'zoom' 缩放 | 'slide' 滑动 | 'kenburns' 旋转木马
@@ -144,7 +150,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		waves: {
 			enable: {
 				// 桌面端是否启用水波纹动画效果
-				desktop: true,
+				desktop: false,
 				// 移动端是否启用水波纹动画效果
 				mobile: true,
 			},
@@ -196,7 +202,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 背景透明度(opacity)不适用（全屏壁纸不透明）；导航栏透明模式由 fullscreen.navbar.transparentMode 控制，脱离 banner 的 navbar 配置
 	fullscreen: {
 		// 布局模式："classic" 经典文档流全屏壁纸，"hero" 固定全屏首屏壁纸
-		layout: "classic",
+		layout: "hero",
 		// 图片位置
 		position: "center",
 		// 全屏壁纸模式的导航栏配置

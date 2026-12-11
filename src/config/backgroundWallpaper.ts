@@ -1,21 +1,5 @@
 import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
-import fs from "node:fs";
-import path from "node:path";
-
-const collectWallpapers = (directory: string) => {
-	const absoluteDirectory = path.resolve(process.cwd(), "src/assets/images", directory);
-	return fs
-		.readdirSync(absoluteDirectory, { withFileTypes: true })
-		.filter(
-			(entry) =>
-				entry.isFile() && /\.(avif|png|jpe?g|webp)$/i.test(entry.name),
-		)
-		.map((entry) => `assets/images/${directory}/${entry.name}`)
-		.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-};
-
-const desktopWallpapers = collectWallpapers("DesktopWallpaper");
-const mobileWallpapers = collectWallpapers("MobileWallpaper");
+import { desktopWallpapers, mobileWallpapers } from "@/constants/wallpaper-manifest";
 
 // 远程壁纸 URL：添加完整的 https:// 图片地址；留空则只使用本地目录图片。
 // 例如：

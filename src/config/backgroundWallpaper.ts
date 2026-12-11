@@ -1,16 +1,21 @@
 import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
+import fs from "node:fs";
+import path from "node:path";
 
-const collectWallpapers = (files: Record<string, unknown>) =>
-	Object.keys(files)
-		.map((file) => file.replace(/^\.\.\//, ""))
-		.sort();
+const collectWallpapers = (directory: string) => {
+	const absoluteDirectory = path.resolve(process.cwd(), "src/assets/images", directory);
+	return fs
+		.readdirSync(absoluteDirectory, { withFileTypes: true })
+		.filter(
+			(entry) =>
+				entry.isFile() && /\.(avif|png|jpe?g|webp)$/i.test(entry.name),
+		)
+		.map((entry) => `assets/images/${directory}/${entry.name}`)
+		.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+};
 
-const desktopWallpapers = collectWallpapers(
-	import.meta.glob("../assets/images/DesktopWallpaper/*.{avif,png,jpg,jpeg,webp}"),
-);
-const mobileWallpapers = collectWallpapers(
-	import.meta.glob("../assets/images/MobileWallpaper/*.{avif,png,jpg,jpeg,webp}"),
-);
+const desktopWallpapers = collectWallpapers("DesktopWallpaper");
+const mobileWallpapers = collectWallpapers("MobileWallpaper");
 
 // 远程壁纸 URL：添加完整的 https:// 图片地址；留空则只使用本地目录图片。
 // 例如：
@@ -57,9 +62,6 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	 * ],
 	 */
 	src: {
-		//已改为自动扫描 src/assets/images/DesktopWallpaper 和 src/assets/images/MobileWallpaper 中的 .avif、.png、.jpg、.jpeg、.webp 图片。
-		//现在把壁纸放入对应目录即可，无需再在配置里逐张列出；扫描出的列表仍是原来的字符串路径，现有渲染、轮播和 LQIP 查询逻辑无需调整。
-		
 		// 桌面背景图片（支持单张或多张随机）
 		// desktop: "assets/images/DesktopWallpaper/d1.avif",
 		desktop: [...desktopWallpapers, ...desktopRemoteWallpapers],

@@ -39,6 +39,7 @@ export type BackgroundWallpaperConfig = {
 		// 壁纸轮播配置，横幅壁纸和全屏壁纸共享
 		carousel?: {
 			enable: boolean; // 是否启用壁纸轮播
+			mode?: "carousel" | "random"; // 自动切换方式：顺序轮播或定时随机
 			interval?: number; // 轮播间隔时间，单位毫秒
 			transitionEffect?: "fade" | "zoom" | "slide" | "kenburns"; // 过渡效果: 'fade' 渐变 | 'zoom' 缩放 | 'slide' 滑动 | 'kenburns' 旋转木马
 		};

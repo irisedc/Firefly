@@ -36,6 +36,7 @@ const wallpaperPosition = state.isFullscreenMode
          data-carousel-enabled={state.bannerCarouselEnabledDefault}
          data-carousel-switchable={state.bannerCarouselSwitchable}
          data-carousel-interval={state.bannerCarouselInterval}
+         data-carousel-mode={state.bannerCarouselMode}
          data-carousel-effect={state.bannerCarouselEffect}>
         {/* 图片放在 <template> 里，浏览器不会发起请求；由轮播脚本挑中随机那张后克隆进 DOM */}
         {backgroundImages.mobile.map((src, index) => (
@@ -196,6 +197,7 @@ const wallpaperPosition = state.isFullscreenMode
 
             var WALLPAPER_BANNER = 'banner';
             var interval = parseInt(container.dataset.carouselInterval || '5000', 10);
+            var carouselMode = container.dataset.carouselMode || 'carousel';
             var switchable = container.dataset.carouselSwitchable === 'true';
             var defaultEnabled = container.dataset.carouselEnabled === 'true';
             var effect = container.dataset.carouselEffect || 'fade';
@@ -355,7 +357,12 @@ const wallpaperPosition = state.isFullscreenMode
                     if (!appState.isPlaying) return;
                     var slides = getVisibleSlides();
                     var currentIdx = getCurrentIndex(slides);
-                    changeToSlide(currentIdx + 1, false);
+                    var nextIdx = carouselMode === 'random' && slides.length > 1
+                        ? Math.floor(Math.random() * (slides.length - 1))
+                        : currentIdx;
+                    if (carouselMode === 'random' && slides.length > 1 && nextIdx >= currentIdx) nextIdx++;
+                    else if (carouselMode !== 'random') nextIdx = currentIdx + 1;
+                    changeToSlide(nextIdx, false);
                     appState.autoPlayTimer = setTimeout(advance, interval);
                 }, interval);
             }

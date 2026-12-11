@@ -45,6 +45,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	 *   "assets/images/MobileWallpaper/m2.avif",
 	 * ],
 	 */
+	//壁纸文件会在/src/constants/wallpaper-manifest.ts中导入
 	src: {
 		// 桌面背景图片（支持单张或多张随机）
 		// desktop: "assets/images/DesktopWallpaper/d1.avif",
@@ -125,9 +126,11 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 		},
 		// 壁纸轮播配置，横幅壁纸和全屏壁纸共享，仅在配置多张图片时生效
 		carousel: {
-			// 是否启用壁纸轮播；关闭时保持每次刷新随机显示一张
+			// 是否启用自动切换；关闭时只在页面加载时随机选一张
 			enable: true,
-			// 轮播切换间隔（毫秒）
+			// 自动切换模式："carousel" 顺序轮播，"random" 定时随机切换
+			mode: "random",
+			// 自动切换间隔（毫秒）
 			interval: 5000,
 			// 过渡效果: 'fade' 渐变 | 'zoom' 缩放 | 'slide' 滑动 | 'kenburns' 旋转木马
 			transitionEffect: "zoom",

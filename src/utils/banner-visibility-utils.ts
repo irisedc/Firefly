@@ -46,6 +46,7 @@ export interface BannerVisibilityState {
 	bannerCarouselEnabledDefault: boolean;
 	bannerCarouselSwitchable: boolean;
 	bannerCarouselInterval: number;
+	bannerCarouselMode: "carousel" | "random";
 	bannerCarouselEffect: string;
 	hasMultipleImages: boolean;
 	configQuality: number;
@@ -171,6 +172,8 @@ export function getBannerVisibilityState(
 		backgroundWallpaper.common?.carousel?.interval ?? 5000,
 		3000,
 	);
+	const bannerCarouselMode =
+		backgroundWallpaper.common?.carousel?.mode ?? "carousel";
 	const bannerCarouselEffect =
 		backgroundWallpaper.common?.carousel?.transitionEffect ?? "fade";
 	const hasMultipleImages =
@@ -207,6 +210,7 @@ export function getBannerVisibilityState(
 		bannerCarouselEnabledDefault,
 		bannerCarouselSwitchable,
 		bannerCarouselInterval,
+		bannerCarouselMode,
 		bannerCarouselEffect,
 		hasMultipleImages,
 		configQuality,
